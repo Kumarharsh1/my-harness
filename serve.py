@@ -1,3 +1,4 @@
+from harness import ENGINEERING_GUIDANCE
 # Copyright 2026 Google LLC
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -445,7 +446,22 @@ async def solve(session):
     The final summary message from the worker.
   """
   total = session.time_left()
+# Handle short tasks directly to avoid unnecessary delays.
+  if total is not None and total <= 900:
+    await session.log("Short task: using direct worker")
 
+    work = conversation(WORKER, session, session.instruction + "\\n\\n" + ENGINEERING_GUIDANCE)
+
+    try:
+      summary = await asyncio.wait_for(
+          agent(session, work, TOOLS, 120, final=True),
+          timeout=max(1, total - 60)
+      )
+      return summary or session.final_message or "Task finished."
+
+    except asyncio.TimeoutError:
+      await session.log("Worker time budget reached")
+      return session.final_message or "Task stopped at time limit."
   def until(share):
     """Computes the remaining seconds when `share` of total task time is left.
 
@@ -470,7 +486,7 @@ async def solve(session):
     left = session.time_left()
     return left is None or left - wrap_up >= MIN_STEP_SEC
 
-  task = session.instruction
+  task = session.instruction + "\\n\\n" + ENGINEERING_GUIDANCE
   plan = await agent(
       session,
       conversation(PLANNER, session, task),

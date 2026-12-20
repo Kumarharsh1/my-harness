@@ -5,3 +5,4 @@
 __pycache__/
 *.pyc
 runs/
+\n.env\n*.backup\n*.pre_engineering
