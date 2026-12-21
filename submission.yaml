@@ -13,8 +13,7 @@
 # limitations under the License.
 
 name: plan-verify
-model_api: openai-compatible/gemini-3.8-flash
-model_base_url: https://generativelanguage.googleapis.com/v1beta/openai
+model_api: google-cloud/<id>
 install: >-
   uv venv --python 3.12 /opt/harness/venv
   && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
