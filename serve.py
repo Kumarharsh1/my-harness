@@ -1,4 +1,3 @@
-from harness import ENGINEERING_GUIDANCE
 # Copyright 2026 Google LLC
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -35,6 +34,7 @@ import re
 
 import openai
 import taskbridge
+from harness import ENGINEERING_GUIDANCE
 
 MODEL = os.environ["MODEL_NAME"]
 # The model's highest reasoning level: max for Claude, GLM, GPT-6 and
@@ -446,11 +446,11 @@ async def solve(session):
     The final summary message from the worker.
   """
   total = session.time_left()
-# Handle short tasks directly to avoid unnecessary delays.
+  # Handle short tasks directly to avoid unnecessary delays.
   if total is not None and total <= 900:
     await session.log("Short task: using direct worker")
 
-    work = conversation(WORKER, session, session.instruction + "\\n\\n" + ENGINEERING_GUIDANCE)
+    work = conversation(WORKER, session, session.instruction + "\n\n" + ENGINEERING_GUIDANCE)
 
     try:
       summary = await asyncio.wait_for(
