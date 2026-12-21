@@ -486,7 +486,7 @@ async def solve(session):
     left = session.time_left()
     return left is None or left - wrap_up >= MIN_STEP_SEC
 
-  task = session.instruction + "\\n\\n" + ENGINEERING_GUIDANCE
+  task = session.instruction + "\n\n" + ENGINEERING_GUIDANCE
   plan = await agent(
       session,
       conversation(PLANNER, session, task),
