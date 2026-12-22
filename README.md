@@ -136,13 +136,14 @@ Role prompts (`PLANNER`, `WORKER`, `VERIFIER`) and the time-share constants are 
 
 ## Models
 
-- Local development: an OpenAI-compatible endpoint (currently `gemini-3.8-flash`).
+- Local development: an OpenAI-compatible endpoint. The saved key works with `gemini-3.1-flash-lite` (saved as `gemini-2.5-flash` is no longer available to new users).
 - Final submission: `model_api` in `submission.yaml` will be set to one `google-cloud/<id>` model.
   In the competition's evaluation the evaluator supplies the model key. No key is stored here.
 
 ## Status
 
-- [x] Harness builds and the server starts under `kit check`
+- [x] Harness imports and the server starts (verified by running `serve.py` directly)
+- [ ] `kit check` (requires Docker; not runnable in this environment)
 - [ ] Smoke test passing
 - [ ] Dev-task run and `artifacts/`
 - [ ] Failure analysis, ablations and a second-model comparison
