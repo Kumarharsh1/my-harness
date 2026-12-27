@@ -15,7 +15,7 @@
 name: plan-verify
 model_api: google-cloud/gemini-3.8-flash
 env:
-  MAX_OUTPUT_TOKENS: 32000
+  MAX_OUTPUT_TOKENS: "32000"
 install: >-
   uv venv --python 3.12 /opt/harness/venv
   && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
