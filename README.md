@@ -105,14 +105,31 @@ file-existence checks, early-stopping detection, and ablations of each change.
 
 ## Files
 
-| File               | Purpose                                                  |
-| ------------------ | -------------------------------------------------------- |
-| `serve.py`         | Multi-role loop, time budgeting and role prompts         |
-| `harness.py`       | Engineering guidance text added to the task instruction  |
-| `taskbridge.py`    | Serve protocol implementation from the competition kit   |
-| `submission.yaml`  | Model declaration, build command and server start command |
-| `requirements.txt` | Pinned `openai` and `websockets` dependencies            |
-| `LICENSE`          | Apache-2.0                                               |
+| File                    | Purpose                                                  |
+| ----------------------- | -------------------------------------------------------- |
+| `serve.py`              | Multi-role loop, time budgeting and role prompts         |
+| `harness.py`            | Engineering guidance text added to the task instruction  |
+| `taskbridge.py`         | Serve protocol implementation from the competition kit   |
+| `submission.yaml`       | Model declaration, env vars, build and start commands    |
+| `requirements.txt`      | Pinned `openai` and `websockets` dependencies            |
+| `tests/test_e2e.py`     | End-to-end tests (fake model + fake evaluator, no key/Docker) |
+| `docs/protocol.md`      | The serve protocol these files implement                 |
+| `docs/architecture.svg` | Architecture diagram                                     |
+| `LICENSE`               | Apache-2.0                                               |
+
+## Tests
+
+Run the end-to-end suite (needs only `requirements.txt`; no API key, no Docker):
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+`tests/test_e2e.py` runs the real `serve.solve` and `taskbridge` protocol over a local
+WebSocket with a scripted model and a fake evaluator, covering: the happy path (planner →
+worker → verifier PASS), a verifier issue that the worker fixes and then passes, the
+2-fix-round limit, the empty-reply nudge, the short-task direct-worker path, and that no
+extra model calls happen after a PASS.
 
 ## Run it locally
 
@@ -136,15 +153,15 @@ Role prompts (`PLANNER`, `WORKER`, `VERIFIER`) and the time-share constants are 
 
 ## Models
 
-- Local development: an OpenAI-compatible endpoint. The saved key works with `gemini-3.1-flash-lite` (saved as `gemini-2.5-flash` is no longer available to new users).
-- Final submission: `model_api` in `submission.yaml` will be set to one `google-cloud/<id>` model.
+- Local development: an OpenAI-compatible endpoint with `MODEL_NAME` (e.g. Gemini or Claude via compatible proxies).
+- Final submission: `model_api` in `submission.yaml` (`google-cloud/gemini-3.8-flash`).
   In the competition's evaluation the evaluator supplies the model key. No key is stored here.
 
 ## Status
 
 - [x] Harness imports and the server starts (verified by running `serve.py` directly)
-- [ ] `kit check` (requires Docker; not runnable in this environment)
-- [ ] Smoke test passing
+- [x] Smoke test passing (`python -m unittest discover -s tests -v`)
+- [ ] `kit check` (requires Docker and the PLE evaluation kit container)
 - [ ] Dev-task run and `artifacts/`
 - [ ] Failure analysis, ablations and a second-model comparison
 - [ ] Kaggle Writeup

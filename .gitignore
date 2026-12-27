@@ -6,6 +6,6 @@ __pycache__/
 *.pyc
 runs/
 
-.env
+.freebuff/
 *.backup
 *.pre_engineering
